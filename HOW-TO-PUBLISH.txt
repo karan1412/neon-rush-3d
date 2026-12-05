@@ -1,0 +1,79 @@
+NEON RUSH 3D — GITHUB PAGES → PWABUILDER → MICROSOFT STORE
+===========================================================
+(Same steps you used for Geo Blitz.)
+
+WHAT'S IN THIS FOLDER (upload ALL of it to GitHub, keep the folder layout):
+  index.html        the game (with app tags + offline support switched on)
+  manifest.json     the app's "ID card": name, icons, colours, fullscreen
+  sw.js             service worker: makes it install as an app + work offline
+  privacy.html      privacy policy page (the Store asks for a privacy link)
+  icons/            app icons (192, 512, maskable versions, Apple icon, favicon)
+  screenshots/      5 screenshots for the Store listing
+  .nojekyll         tells GitHub Pages to serve files as-is (hidden file — keep it!)
+
+STEP 1 — PUT IT ON GITHUB
+  1. github.com → "+" (top right) → New repository.
+  2. Name it: neon-rush-3d  ·  Public  ·  Create repository.
+  3. Click "uploading an existing file".
+  4. Open this folder in Finder, select EVERYTHING (Cmd+A) and drag it in.
+     .nojekyll is hidden: press Cmd+Shift+. in Finder to show it.
+  5. Click "Commit changes".
+
+STEP 2 — TURN ON GITHUB PAGES
+  1. Repo → Settings → Pages.
+  2. Source: "Deploy from a branch" · Branch: main · Folder: / (root) → Save.
+  3. Wait 1–2 minutes. Your link will look like:
+       https://YOUR-USERNAME.github.io/neon-rush-3d/
+  4. Open it and check the game plays.
+     Privacy link for the Store: https://YOUR-USERNAME.github.io/neon-rush-3d/privacy.html
+
+STEP 3 — MICROSOFT PARTNER CENTER (reserve the name)
+  1. partner.microsoft.com → Apps and games → New product → MSIX or PWA app.
+  2. Reserve the name:  Neon Rush 3D
+  3. Open Product management → Product identity. Copy these three values:
+       Package/Identity/Name
+       Package/Identity/Publisher   (starts with CN=)
+       Package/Properties/PublisherDisplayName
+     (Publisher and display name are the SAME as Geo Blitz — only the first one is new.)
+
+STEP 4 — PWABUILDER
+  1. pwabuilder.com → paste your GitHub Pages link → Start.
+     Manifest, Service Worker and HTTPS should all be green.
+  2. Package For Stores → Windows → Generate Package.
+  3. Paste the three values from Step 3. App version: 1.0.0.
+  4. Download the zip and unzip it. Keep the .msixbundle (upload this one)
+     and the .classic.appxbundle (for older Windows 10).
+
+STEP 5 — SUBMIT IN PARTNER CENTER
+  1. Start submission.
+  2. Pricing: Free · all markets.
+  3. Properties: Category = Games → Racing. Privacy policy URL = your privacy.html link.
+  4. Age ratings: fill in the questionnaire (no violence, no chat, no purchases).
+  5. Packages: drag in the .msixbundle (and the .classic.appxbundle).
+  6. Store listing (English): paste the description below, upload the images
+     from the screenshots/ folder (the 1280x720 ones), and the 512 icon if asked.
+  7. Submit. Microsoft review usually takes 1–3 days.
+
+STORE DESCRIPTION (copy-paste)
+  Short: Weave through highway traffic in a realistic 3D racer!
+  Long:
+  Neon Rush 3D is a fast 3D highway racing game. Steer through busy traffic,
+  overtake cars, trucks and buses, hit jump ramps to fly over the road and
+  fire your nitro to smash through everything in your way.
+  • 5 worlds: Sunny Highway, Golden Sunset, Night City, Snowy Peaks, Desert Canyon
+  • Real traffic that brakes, signals and changes lanes
+  • Jump ramps, near-miss combos and a nitro boost
+  • Shield, boost and coin-magnet power-ups
+  • Unlock 6 cars and 8 paint colours in the garage
+  • Smooth controls: hold the arrows, drag the screen, or use the keyboard
+  • Works offline, free, no ads, no data collected
+
+UPDATING THE GAME LATER
+  1. Upload the new index.html to the GitHub repo (replace the old one).
+  2. Edit sw.js on GitHub and change  neon-rush-3d-v1  to  neon-rush-3d-v2
+     (v3 next time…) → Commit. That makes everyone's app pick up the update.
+  3. The Store app loads from your GitHub link, so it updates too. You only
+     rebuild with PWABuilder if you change the name, icons or app version.
+
+NOTE: the Windows app, the web link and the Claude version each save coins
+and unlocked cars separately.
